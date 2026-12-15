@@ -1,1 +1,13 @@
-
+mural-escolar-oficial/
+│
+├── index.html
+├── style.css
+├── script.js
+├── app.ts
+├── backend/
+│   └── main.py
+│
+├── logo-escola.png
+├── fachada-escola.jpg
+├── cardapio.jpg
+└── README.md
