@@ -1,1 +1,41 @@
 
+interface Aviso {
+  titulo: string;
+  descricao: string;
+  categoria: string;
+  data: string;
+  publicado: boolean;
+}
+
+function formatarData(data: string): string {
+  const dataFormatada = new Date(data + "T00:00:00");
+
+  if (Number.isNaN(dataFormatada.getTime())) {
+    return data;
+  }
+
+  return dataFormatada.toLocaleDateString("pt-BR");
+}
+
+function criarAviso(aviso: Aviso): string {
+  return `
+    <article class="aviso">
+      <span>${aviso.categoria}</span>
+      <h3>${aviso.titulo}</h3>
+      <p>${aviso.descricao}</p>
+      <small>${formatarData(aviso.data)}</small>
+    </article>
+  `;
+}
+
+function filtrarAvisos(
+  avisos: Aviso[],
+  categoria: string
+): Aviso[] {
+  return avisos.filter((aviso) => {
+    return aviso.publicado &&
+      (categoria === "todos" || aviso.categoria === categoria);
+  });
+}
+
+export { formatarData, criarAviso, filtrarAvisos };
