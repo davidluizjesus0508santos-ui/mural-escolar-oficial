@@ -1,13 +1,28 @@
-mural-escolar-oficial/
-│
-├── index.html
-├── style.css
-├── script.js
-├── app.ts
-├── backend/
-│   └── main.py
-│
-├── logo-escola.png
-├── fachada-escola.jpg
-├── cardapio.jpg
-└── README.md
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+app = FastAPI(
+    title="Mural Escolar API",
+    description="API do Mural Escolar",
+    version="1.0.0"
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+@app.get("/")
+def inicio():
+    return {
+        "mensagem": "Mural Escolar API funcionando!"
+    }
+
+@app.get("/saude")
+def saude():
+    return {
+        "status": "online"
+    }
