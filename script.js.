@@ -1,1 +1,168 @@
 
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+  getFirestore,
+  collection,
+  getDocs,
+  query,
+  where
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+// CONFIGURAÇÃO DO FIREBASE
+const firebaseConfig = {
+  apiKey: "AIzaSyBe70DeHBd2OawVVk4XQqVQgjQql3FZSc4xY",
+  authDomain: "mural-escolar-oficial.firebaseapp.com",
+  projectId: "mural-escolar-oficial",
+  storageBucket: "mural-escolar-oficial.firebasestorage.app",
+  messagingSenderId: "706068384737",
+  appId: "1:706068384737:web:d5736bf4d89a3c1e09e0a0",
+  measurementId: "G-5V2L9FCN0M"
+};
+
+// INICIALIZAÇÃO
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// ELEMENTOS
+const lista = document.getElementById("lista-avisos");
+const busca = document.getElementById("busca");
+const filtro = document.getElementById("filtro");
+
+let avisos = [];
+
+// FORMATAR DATA
+function formatarData(valor) {
+  if (!valor) return "";
+
+  try {
+    const data = typeof valor.toDate === "function"
+      ? valor.toDate()
+      : new Date(valor);
+
+    return Number.isNaN(data.getTime())
+      ? ""
+      : data.toLocaleDateString("pt-BR");
+
+  } catch {
+    return "";
+  }
+}
+
+// MOSTRAR AVISOS
+function renderizar() {
+  const termo = busca.value.trim().toLocaleLowerCase("pt-BR");
+  const categoria = filtro.value;
+
+  const filtrados = avisos.filter(aviso => {
+    const tipo = String(aviso.categoria || "geral")
+      .toLocaleLowerCase("pt-BR");
+
+    const texto = [
+      aviso.titulo || "",
+      aviso.descricao || "",
+      tipo
+    ].join(" ").toLocaleLowerCase("pt-BR");
+
+    const correspondeCategoria =
+      categoria === "todos" ||
+      (categoria === "urgente"
+        ? aviso.urgente === true
+        : tipo === categoria);
+
+    return texto.includes(termo) && correspondeCategoria;
+  });
+
+  lista.replaceChildren();
+
+  if (!filtrados.length) {
+    const vazio = document.createElement("p");
+    vazio.className = "empty";
+    vazio.textContent =
+      "Nenhum comunicado encontrado com esses filtros.";
+
+    lista.append(vazio);
+    return;
+  }
+
+  filtrados.forEach(aviso => {
+    const cartao = document.createElement("article");
+
+    cartao.className =
+      "notice-card" +
+      (aviso.urgente === true ? " urgent" : "");
+
+    const etiqueta = document.createElement("span");
+    etiqueta.className = "category";
+
+    etiqueta.textContent = aviso.urgente === true
+      ? "URGENTE"
+      : String(aviso.categoria || "Geral").toUpperCase();
+
+    const titulo = document.createElement("h3");
+    titulo.textContent =
+      String(aviso.titulo || "Comunicado escolar");
+
+    const descricao = document.createElement("p");
+    descricao.textContent = String(aviso.descricao || "");
+
+    cartao.append(etiqueta, titulo, descricao);
+
+    const data = formatarData(
+      aviso.data || aviso.dataEvento || aviso.dataProva
+    );
+
+    if (data) {
+      const dataEl = document.createElement("p");
+      dataEl.textContent = "Data: " + data;
+      cartao.append(dataEl);
+    }
+
+    if (aviso.urgente === true) {
+      const alerta = document.createElement("strong");
+      alerta.textContent = "Aviso urgente";
+      cartao.append(alerta);
+    }
+
+    lista.append(cartao);
+  });
+}
+
+// CARREGAR AVISOS DO FIREBASE
+async function carregarAvisos() {
+  try {
+    const q = query(
+      collection(db, "avisos"),
+      where("publicado", "==", true)
+    );
+
+    const resultado = await getDocs(q);
+
+    avisos = resultado.docs.map(documento => ({
+      id: documento.id,
+      ...documento.data()
+    }));
+
+    renderizar();
+
+  } catch (erro) {
+    console.error("Erro ao carregar comunicados:", erro);
+
+    lista.replaceChildren();
+
+    const mensagem = document.createElement("p");
+    mensagem.className = "error";
+    mensagem.textContent =
+      "Não foi possível carregar os comunicados. Tente novamente mais tarde.";
+
+    lista.append(mensagem);
+  }
+}
+
+// PESQUISA E FILTROS
+busca.addEventListener("input", renderizar);
+filtro.addEventListener("change", renderizar);
+
+// INICIAR SISTEMA
+carregarAvisos();
+
