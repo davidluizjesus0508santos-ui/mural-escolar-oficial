@@ -1,262 +1,144 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#173b70">
-  <meta name="description" content="Mural Escolar Oficial">
-
-  <title>Mural Escolar Oficial</title>
-
-  <link rel="stylesheet" href="./style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mural Escolar da Escola Estadual Profª Silvia Aparecida Bueno Ortolan.">
+    <title>Mural Escolar</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
 
-  <header class="topbar">
-    <a class="brand" href="#inicio">
-      <img src="./logo-escola.png"
-           alt="Logo da escola"
-           onerror="this.style.display='none'">
-      <span>Mural Escolar Oficial</span>
-    </a>
+    <header class="topo">
+        <div class="container topo-conteudo">
+            <div class="identidade">
+                <div class="logo">ME</div>
+                <div>
+                    <h1>Mural Escolar</h1>
+                    <p>Escola Estadual Profª Silvia Aparecida Bueno Ortolan</p>
+                </div>
+            </div>
 
-    <nav aria-label="Navegação principal">
-      <a href="#inicio">Início</a>
-      <a href="#comunicados">Avisos</a>
-      <a href="#eventos">Eventos</a>
-      <a href="#cardapio">Cardápio</a>
-      <a href="#galeria">Galeria</a>
-      <a href="#sugestoes">Sugestões</a>
-      <a href="admin.html">Direção</a>
-    </nav>
-  </header>
+            <button class="menu-botao" id="menu-botao" aria-label="Abrir menu">
+                ☰
+            </button>
 
-  <section class="hero" id="inicio">
-    <div class="hero-inner">
-      <div>
-        <span class="eyebrow">
-          INFORMAÇÃO • ESCOLA • COMUNIDADE
-        </span>
+            <nav id="menu">
+                <a href="#inicio">Início</a>
+                <a href="#avisos">Avisos</a>
+                <a href="#cardapio">Cardápio</a>
+                <a href="#calendario">Calendário</a>
+                <a href="#sugestoes">Sugestões</a>
+            </nav>
+        </div>
+    </header>
 
-        <h1>
-          Uma escola conectada com sua comunidade.
-        </h1>
+    <main>
+        <section class="boas-vindas" id="inicio">
+            <div class="container">
+                <span class="etiqueta">COMUNICAÇÃO ESCOLAR</span>
+                <h2>Informação para todos.</h2>
+                <p>
+                    Acompanhe os comunicados, as novidades e as informações
+                    importantes da nossa escola.
+                </p>
+                <a href="#avisos" class="botao">Ver avisos</a>
+            </div>
+        </section>
 
-        <p>
-          Acompanhe comunicados oficiais, eventos,
-          cardápio e informações importantes em um só lugar.
-        </p>
+        <section class="container atalhos">
+            <a href="#avisos" class="atalho">
+                <span>01</span>
+                <h3>Avisos</h3>
+                <p>Comunicados da escola.</p>
+            </a>
 
-        <a class="btn btn-light" href="#comunicados">
-          Consultar avisos
-        </a>
-      </div>
+            <a href="#cardapio" class="atalho">
+                <span>02</span>
+                <h3>Cardápio</h3>
+                <p>Alimentação escolar.</p>
+            </a>
 
-      <div>
-        <img class="hero-photo"
-             src="./fachada-escola.jpg"
-             alt="Fachada da escola"
-             onerror="this.style.display='none'">
-      </div>
-    </div>
-  </section>
+            <a href="#calendario" class="atalho">
+                <span>03</span>
+                <h3>Calendário</h3>
+                <p>Datas importantes.</p>
+            </a>
 
-  <main>
+            <a href="#sugestoes" class="atalho">
+                <span>04</span>
+                <h3>Sugestões</h3>
+                <p>Participe e contribua.</p>
+            </a>
+        </section>
 
-    <section id="atalhos">
-      <div class="section-head">
-        <h2>Explore o mural</h2>
-        <div class="accent-line"></div>
-        <p>Encontre rapidamente o que precisa.</p>
-      </div>
+        <section class="secao container" id="avisos">
+            <div class="titulo-secao">
+                <div>
+                    <span class="etiqueta">FIQUE INFORMADO</span>
+                    <h2>Últimos avisos</h2>
+                </div>
+            </div>
 
-      <div class="tiles">
-        <a class="tile" href="#comunicados">
-          <span class="emoji">📢</span>
-          <h3>Comunicados</h3>
-          <p>Avisos publicados pela direção.</p>
-        </a>
+            <input
+                type="search"
+                id="pesquisa-avisos"
+                class="campo-pesquisa"
+                placeholder="Pesquisar avisos..."
+                aria-label="Pesquisar avisos"
+            >
 
-        <a class="tile" href="#eventos">
-          <span class="emoji">📅</span>
-          <h3>Calendário de eventos</h3>
-          <p>Datas e atividades escolares.</p>
-        </a>
+            <div id="lista-avisos" class="lista-avisos">
+                <!-- Avisos serão inseridos pelo JavaScript -->
+            </div>
+        </section>
 
-        <a class="tile" href="#cardapio">
-          <span class="emoji">🍎</span>
-          <h3>Cardápio escolar</h3>
-          <p>Consulte o cardápio.</p>
-        </a>
+        <section class="secao fundo-claro" id="cardapio">
+            <div class="container">
+                <span class="etiqueta">ALIMENTAÇÃO</span>
+                <h2>Cardápio escolar</h2>
+                <p>
+                    Consulte aqui as informações sobre a alimentação
+                    oferecida na escola.
+                </p>
+                <div class="caixa-informacao">
+                    <p>O cardápio será atualizado pela equipe responsável.</p>
+                </div>
+            </div>
+        </section>
 
-        <a class="tile" href="#sugestoes">
-          <span class="emoji">💡</span>
-          <h3>Caixa de sugestões</h3>
-          <p>Envie ideias para avaliação.</p>
-        </a>
-      </div>
-    </section>
+        <section class="secao container" id="calendario">
+            <span class="etiqueta">ORGANIZAÇÃO</span>
+            <h2>Calendário escolar</h2>
+            <p>Confira as datas e os eventos importantes da escola.</p>
+            <div class="caixa-informacao">
+                <p>As datas serão divulgadas neste espaço.</p>
+            </div>
+        </section>
 
-    <section id="comunicados">
-      <div class="section-head">
-        <h2>Comunicados oficiais</h2>
-        <div class="accent-line"></div>
-        <p>Os avisos publicados aparecem abaixo.</p>
-      </div>
+        <section class="secao fundo-claro" id="sugestoes">
+            <div class="container">
+                <span class="etiqueta">PARTICIPAÇÃO</span>
+                <h2>Sugestões</h2>
+                <p>
+                    Este espaço será destinado às ideias e sugestões
+                    da comunidade escolar.
+                </p>
+                <div class="caixa-informacao">
+                    <p>O envio de sugestões será disponibilizado em uma próxima etapa.</p>
+                </div>
+            </div>
+        </section>
+    </main>
 
-      <div class="filters">
-        <input id="busca"
-               type="search"
-               placeholder="Pesquisar avisos..."
-               aria-label="Pesquisar avisos">
+    <footer class="rodape">
+        <div class="container">
+            <h3>Mural Escolar</h3>
+            <p>Escola Estadual Profª Silvia Aparecida Bueno Ortolan</p>
+            <p>© <span id="ano"></span> - Todos os direitos reservados.</p>
+        </div>
+    </footer>
 
-        <select id="filtro" aria-label="Filtrar avisos">
-          <option value="todos">Todas as categorias</option>
-          <option value="geral">Geral</option>
-          <option value="eventos">Eventos</option>
-          <option value="provas">Provas</option>
-          <option value="cardapio">Cardápio</option>
-          <option value="horarios">Horários</option>
-          <option value="urgente">Urgentes</option>
-        </select>
-      </div>
-
-      <div id="lista-avisos" class="notice-grid">
-        <p class="empty">Carregando comunicados...</p>
-      </div>
-    </section>
-
-    <section id="eventos">
-      <div class="section-head">
-        <h2>Calendário e informações escolares</h2>
-        <div class="accent-line"></div>
-        <p>Consulte as informações divulgadas pela escola.</p>
-      </div>
-
-      <div class="cards">
-        <article class="card">
-          <span class="emoji">📅</span>
-          <h3>Eventos escolares</h3>
-          <p>Confira avisos sobre reuniões e atividades.</p>
-        </article>
-
-        <article class="card">
-          <span class="emoji">📚</span>
-          <h3>Provas e estudos</h3>
-          <p>Acompanhe as datas divulgadas pela direção.</p>
-        </article>
-
-        <article class="card">
-          <span class="emoji">⏰</span>
-          <h3>Horários</h3>
-          <p>Consulte os avisos oficiais sobre horários.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="cardapio">
-      <div class="section-head">
-        <h2>Cardápio escolar</h2>
-        <div class="accent-line"></div>
-        <p>Imagem do cardápio disponibilizada pela escola.</p>
-      </div>
-
-      <article class="card">
-        <a href="./cardapio.jpg" target="_blank" rel="noopener">
-          <img class="menu-image"
-               src="./cardapio.jpg"
-               alt="Cardápio escolar"
-               loading="lazy">
-        </a>
-      </article>
-    </section>
-
-    <section id="galeria">
-      <div class="section-head">
-        <h2>Galeria da escola</h2>
-        <div class="accent-line"></div>
-        <p>
-          Um pouco do espaço e das atividades
-          da nossa comunidade escolar.
-        </p>
-      </div>
-
-      <div class="gallery-grid">
-        <figure class="gallery-item">
-          <img src="./fachada-escola.jpg"
-               alt="Fachada da escola"
-               loading="lazy"
-               onerror="this.closest('figure').style.display='none'">
-          <figcaption>Conheça nossa escola</figcaption>
-        </figure>
-
-        <figure class="gallery-item">
-          <img src="./foto-escola-1.jpg"
-               alt="Espaço da escola"
-               loading="lazy"
-               onerror="this.closest('figure').style.display='none'">
-          <figcaption>Nossos espaços</figcaption>
-        </figure>
-
-        <figure class="gallery-item">
-          <img src="./foto-escola-2.jpg"
-               alt="Atividade escolar"
-               loading="lazy"
-               onerror="this.closest('figure').style.display='none'">
-          <figcaption>Vivências escolares</figcaption>
-        </figure>
-      </div>
-
-      <p>As fotos devem ser autorizadas pela escola.</p>
-    </section>
-
-    <section id="sugestoes">
-      <div class="section-head">
-        <h2>Caixa de sugestões</h2>
-        <div class="accent-line"></div>
-        <p>Um espaço para ideias que possam melhorar a escola.</p>
-      </div>
-
-      <div class="card">
-        <p class="suggestion-note">
-          <strong>Atenção:</strong>
-          este formulário ainda não envia mensagens.
-          O envio será ativado depois de configurar
-          o armazenamento e as regras de segurança do Firebase.
-        </p>
-
-        <form id="form-sugestao">
-          <label for="sugestao">
-            <strong>Sua sugestão</strong>
-          </label>
-
-          <textarea id="sugestao"
-                    rows="4"
-                    maxlength="1000"
-                    placeholder="Escreva uma ideia respeitosa e construtiva..."
-                    required></textarea>
-
-          <button class="btn"
-                  type="button"
-                  disabled
-                  style="background:#e5e7eb;color:#596273;cursor:not-allowed">
-            Envio ainda não ativado
-          </button>
-        </form>
-      </div>
-    </section>
-
-  </main>
-
-  <footer>
-    <p><strong>Mural Escolar Oficial</strong></p>
-    <p>Informação e organização para toda a comunidade escolar.</p>
-    <p>Consulte sempre os comunicados oficiais da escola.</p>
-  </footer>
-
-  <script type="module" src="./script.js"></script>
-
+    <script src="js/script.js"></script>
 </body>
 </html>
