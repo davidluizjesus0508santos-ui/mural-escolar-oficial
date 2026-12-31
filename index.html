@@ -1,136 +1,284 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Mural Escolar Oficial">
-    <title>Mural Escolar Oficial</title>
+    <meta name="description" content="Portal oficial de comunicação escolar.">
+    <title>Portal Escolar | E.E. Silvia Ortolan</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header class="topo">
-    <div class="container topo-conteudo">
-        <div class="identidade">
-            <div class="logo">ME</div>
-            <div>
-                <h1>Mural Escolar</h1>
-                <p>Escola Estadual Profª Silvia Aparecida Bueno Ortolan</p>
-            </div>
-        </div>
+<header class="cabecalho">
+    <div class="container cabecalho-interno">
 
-        <button class="menu-botao" id="menu-botao"
+        <a href="#inicio" class="marca">
+            <div class="marca-simbolo">SO</div>
+            <div class="marca-texto">
+                <strong>PORTAL ESCOLAR</strong>
+                <span>EE Profª Silvia Ortolan</span>
+            </div>
+        </a>
+
+        <button id="menu-botao" class="menu-botao"
             aria-label="Abrir menu">☰</button>
 
-        <nav id="menu">
+        <nav id="menu" class="navegacao">
             <a href="#inicio">Início</a>
-            <a href="#avisos">Avisos</a>
-            <a href="#cardapio">Cardápio</a>
+            <a href="#avisos">Comunicados</a>
+            <a href="#cardapio">Alimentação</a>
             <a href="#calendario">Calendário</a>
-            <a href="#sugestoes">Sugestões</a>
-            <a href="admin.html">Administração</a>
+            <a href="#sugestoes">Participação</a>
+            <a href="admin.html" class="acesso-admin">ADM</a>
         </nav>
+
     </div>
 </header>
 
 <main>
-    <section class="boas-vindas" id="inicio">
-        <div class="container">
-            <span class="etiqueta">COMUNICAÇÃO ESCOLAR</span>
-            <h2>Informação para todos.</h2>
-            <p>
-                Acompanhe os comunicados, as novidades e as informações
-                importantes da nossa escola.
-            </p>
-            <a href="#avisos" class="botao">Ver avisos</a>
-        </div>
-    </section>
 
-    <section class="container atalhos">
-        <a href="#avisos" class="atalho">
-            <span>01</span>
-            <h3>Avisos</h3>
-            <p>Comunicados da escola.</p>
-        </a>
+    <!-- APRESENTAÇÃO -->
 
-        <a href="#cardapio" class="atalho">
-            <span>02</span>
-            <h3>Cardápio</h3>
-            <p>Alimentação escolar.</p>
-        </a>
+    <section class="hero" id="inicio">
+        <div class="container hero-layout">
 
-        <a href="#calendario" class="atalho">
-            <span>03</span>
-            <h3>Calendário</h3>
-            <p>Datas importantes.</p>
-        </a>
+            <div class="hero-texto">
+                <span class="sobretitulo">
+                    ESCOLA ESTADUAL · COMUNICAÇÃO OFICIAL
+                </span>
 
-        <a href="#sugestoes" class="atalho">
-            <span>04</span>
-            <h3>Sugestões</h3>
-            <p>Participe e contribua.</p>
-        </a>
-    </section>
+                <h1>
+                    Informação que
+                    <span>aproxima.</span>
+                </h1>
 
-    <section class="secao container" id="avisos">
-        <span class="etiqueta">FIQUE INFORMADO</span>
-        <h2>Últimos avisos</h2>
+                <p>
+                    Um espaço para acompanhar os comunicados,
+                    as atividades e as informações importantes
+                    da nossa comunidade escolar.
+                </p>
 
-        <input
-            type="search"
-            id="pesquisa-avisos"
-            class="campo-pesquisa"
-            placeholder="Pesquisar avisos..."
-        >
-
-        <div id="lista-avisos" class="lista-avisos">
-            <p class="sem-avisos">Carregando avisos...</p>
-        </div>
-    </section>
-
-    <section class="secao fundo-claro" id="cardapio">
-        <div class="container">
-            <span class="etiqueta">ALIMENTAÇÃO</span>
-            <h2>Cardápio escolar</h2>
-            <p>Consulte as informações sobre a alimentação escolar.</p>
-            <div class="caixa-informacao">
-                <p>O cardápio será atualizado pela equipe responsável.</p>
+                <div class="hero-acoes">
+                    <a href="#avisos" class="botao-principal">
+                        Consultar comunicados →
+                    </a>
+                    <a href="#calendario" class="botao-secundario">
+                        Ver calendário
+                    </a>
+                </div>
             </div>
-        </div>
-    </section>
 
-    <section class="secao container" id="calendario">
-        <span class="etiqueta">ORGANIZAÇÃO</span>
-        <h2>Calendário escolar</h2>
-        <p>Confira as datas e os eventos importantes da escola.</p>
-        <div class="caixa-informacao">
-            <p>As datas serão divulgadas neste espaço.</p>
-        </div>
-    </section>
-
-    <section class="secao fundo-claro" id="sugestoes">
-        <div class="container">
-            <span class="etiqueta">PARTICIPAÇÃO</span>
-            <h2>Sugestões</h2>
-            <p>
-                Este espaço será destinado às ideias e sugestões
-                da comunidade escolar.
-            </p>
-            <div class="caixa-informacao">
-                <p>O envio de sugestões será disponibilizado em uma próxima etapa.</p>
+            <div class="hero-imagem">
+                <img
+                    src="fachada-escola.jpg"
+                    alt="Fachada da Escola Estadual Profª Silvia Aparecida Bueno Ortolan"
+                >
+                <div class="imagem-legenda">
+                    <span>EDUCAÇÃO E COMUNIDADE</span>
+                    <strong>Nosso espaço, nossa escola.</strong>
+                </div>
             </div>
+
         </div>
     </section>
+
+    <!-- IDENTIFICAÇÃO -->
+
+    <section class="faixa-institucional">
+        <div class="container faixa-conteudo">
+            <span>ESCOLA ESTADUAL</span>
+            <span>PROFª SILVIA APARECIDA BUENO ORTOLAN</span>
+            <span>PORTAL DE INFORMAÇÕES</span>
+        </div>
+    </section>
+
+    <!-- COMUNICADOS -->
+
+    <section class="secao comunicados" id="avisos">
+        <div class="container">
+
+            <div class="cabecalho-secao">
+                <div>
+                    <span class="sobretitulo">INFORMAÇÃO OFICIAL</span>
+                    <h2>Comunicados da escola</h2>
+                    <p>Acompanhe as últimas publicações da direção.</p>
+                </div>
+
+                <div class="contador">
+                    <span class="contador-ponto"></span>
+                    Atualizações da escola
+                </div>
+            </div>
+
+            <div class="barra-pesquisa">
+                <span>⌕</span>
+                <input
+                    type="search"
+                    id="pesquisa-avisos"
+                    placeholder="Pesquisar comunicados..."
+                    aria-label="Pesquisar comunicados"
+                >
+            </div>
+
+            <div id="lista-avisos" class="lista-avisos">
+                <p class="sem-avisos">Carregando comunicados...</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+
+    <section class="servicos" id="cardapio">
+        <div class="container servicos-layout">
+
+            <div class="servico-intro">
+                <span class="sobretitulo">INFORMAÇÕES ESCOLARES</span>
+                <h2>O que você precisa acompanhar?</h2>
+                <p>
+                    Consulte os espaços de informação e organização
+                    da nossa comunidade escolar.
+                </p>
+            </div>
+
+            <a href="#cardapio" class="servico">
+                <span class="servico-numero">01</span>
+                <div>
+                    <h3>Cardápio escolar</h3>
+                    <p>Informações sobre a alimentação oferecida.</p>
+                </div>
+                <span class="seta">↗</span>
+            </a>
+
+            <a href="#calendario" class="servico">
+                <span class="servico-numero">02</span>
+                <div>
+                    <h3>Calendário escolar</h3>
+                    <p>Datas, atividades e eventos importantes.</p>
+                </div>
+                <span class="seta">↗</span>
+            </a>
+
+            <a href="#sugestoes" class="servico">
+                <span class="servico-numero">03</span>
+                <div>
+                    <h3>Sugestões</h3>
+                    <p>Um espaço para participação da comunidade.</p>
+                </div>
+                <span class="seta">↗</span>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- CARDÁPIO -->
+
+    <section class="secao conteudo-institucional">
+        <div class="container duas-colunas">
+
+            <div>
+                <span class="sobretitulo">ALIMENTAÇÃO</span>
+                <h2>Cardápio escolar</h2>
+                <p>
+                    Consulte aqui as informações sobre a alimentação
+                    escolar e as atualizações disponibilizadas pela equipe.
+                </p>
+            </div>
+
+            <div class="painel-informativo">
+                <span class="painel-icone">01</span>
+                <h3>Cardápio em atualização</h3>
+                <p>
+                    As informações serão divulgadas neste espaço
+                    quando disponibilizadas pela escola.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CALENDÁRIO -->
+
+    <section class="secao calendario" id="calendario">
+        <div class="container duas-colunas">
+
+            <div>
+                <span class="sobretitulo">PLANEJAMENTO</span>
+                <h2>Calendário escolar</h2>
+                <p>
+                    Acompanhe datas importantes, atividades e eventos
+                    da rotina escolar.
+                </p>
+            </div>
+
+            <div class="painel-informativo">
+                <span class="painel-icone">02</span>
+                <h3>Agenda escolar</h3>
+                <p>
+                    As próximas datas serão divulgadas neste espaço.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SUGESTÕES -->
+
+    <section class="secao conteudo-institucional" id="sugestoes">
+        <div class="container sugestoes-layout">
+
+            <div>
+                <span class="sobretitulo">PARTICIPAÇÃO ESCOLAR</span>
+                <h2>Uma escola construída por todos.</h2>
+                <p>
+                    A participação da comunidade escolar é importante
+                    para melhorar a comunicação e o ambiente da escola.
+                </p>
+            </div>
+
+            <div class="painel-informativo">
+                <span class="painel-icone">03</span>
+                <h3>Canal de sugestões</h3>
+                <p>
+                    O canal de envio de sugestões será disponibilizado
+                    após a definição do procedimento pela escola.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
 </main>
 
 <footer class="rodape">
-    <div class="container">
-        <h3>Mural Escolar</h3>
-        <p>Escola Estadual Profª Silvia Aparecida Bueno Ortolan</p>
-        <p>© <span id="ano"></span> - Todos os direitos reservados.</p>
+    <div class="container rodape-superior">
+
+        <div>
+            <div class="rodape-marca">PORTAL ESCOLAR</div>
+            <p>
+                Escola Estadual Profª Silvia Aparecida
+                Bueno Ortolan
+            </p>
+        </div>
+
+        <div class="rodape-links">
+            <strong>NAVEGAÇÃO</strong>
+            <a href="#inicio">Início</a>
+            <a href="#avisos">Comunicados</a>
+            <a href="#calendario">Calendário</a>
+            <a href="admin.html">Administração</a>
+        </div>
+
+    </div>
+
+    <div class="container rodape-final">
+        <span>© <span id="ano"></span> Portal Escolar.</span>
+        <span>Comunicação e informação escolar.</span>
     </div>
 </footer>
 
 <script type="module" src="script.js"></script>
+
 </body>
 </html>
