@@ -1,3 +1,4 @@
+
 import { initializeApp } from
 "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
@@ -6,8 +7,7 @@ import {
     collection,
     getDocs,
     query,
-    where,
-    orderBy
+    where
 } from
 "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -26,22 +26,27 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
 // ANO AUTOMÁTICO
-document.getElementById("ano").textContent =
-    new Date().getFullYear();
+const ano = document.getElementById("ano");
+
+if (ano) {
+    ano.textContent = new Date().getFullYear();
+}
 
 // MENU PARA CELULAR
 const menuBotao = document.getElementById("menu-botao");
 const menu = document.getElementById("menu");
 
-menuBotao.addEventListener("click", () => {
-    menu.classList.toggle("aberto");
-});
-
-menu.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => {
-        menu.classList.remove("aberto");
+if (menuBotao && menu) {
+    menuBotao.addEventListener("click", () => {
+        menu.classList.toggle("aberto");
     });
-});
+
+    menu.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
+            menu.classList.remove("aberto");
+        });
+    });
+}
 
 // AVISOS
 const listaAvisos = document.getElementById("lista-avisos");
@@ -50,6 +55,8 @@ const pesquisa = document.getElementById("pesquisa-avisos");
 let avisos = [];
 
 function mostrarAvisos(filtro = "") {
+    if (!listaAvisos) return;
+
     listaAvisos.replaceChildren();
 
     const encontrados = avisos.filter(aviso => {
@@ -79,17 +86,20 @@ function mostrarAvisos(filtro = "") {
         categoria.textContent = aviso.categoria || "COMUNICADO";
 
         const titulo = document.createElement("h3");
-        titulo.textContent = aviso.titulo;
+        titulo.textContent = aviso.titulo || "Sem título";
 
         const descricao = document.createElement("p");
-        descricao.textContent = aviso.descricao;
+        descricao.textContent = aviso.descricao || "";
 
         const data = document.createElement("small");
 
         if (aviso.dataEvento) {
             const partes = aviso.dataEvento.split("-");
-            data.textContent =
-                `Data: ${partes[2]}/${partes[1]}/${partes[0]}`;
+
+            if (partes.length === 3) {
+                data.textContent =
+                    `Data: ${partes[2]}/${partes[1]}/${partes[0]}`;
+            }
         }
 
         artigo.append(categoria, titulo, descricao, data);
@@ -104,15 +114,16 @@ function mostrarAvisos(filtro = "") {
     });
 }
 
-// CARREGAR FIRESTORE
+// CARREGAR AVISOS DO FIREBASE
 async function carregarAvisos() {
+    if (!listaAvisos) return;
+
     listaAvisos.textContent = "Carregando avisos...";
 
     try {
         const consulta = query(
             collection(db, "avisos"),
-            where("publicado", "==", true),
-            orderBy("criadoEm", "desc")
+            where("publicado", "==", true)
         );
 
         const resultado = await getDocs(consulta);
@@ -122,7 +133,7 @@ async function carregarAvisos() {
             ...documento.data()
         }));
 
-        mostrarAvisos(pesquisa.value);
+        mostrarAvisos(pesquisa ? pesquisa.value : "");
 
     } catch (erro) {
         console.error("Erro ao carregar avisos:", erro);
@@ -132,8 +143,12 @@ async function carregarAvisos() {
     }
 }
 
-pesquisa.addEventListener("input", () => {
-    mostrarAvisos(pesquisa.value);
-});
+// PESQUISA
+if (pesquisa) {
+    pesquisa.addEventListener("input", () => {
+        mostrarAvisos(pesquisa.value);
+    });
+}
 
+// INICIAR
 carregarAvisos();
