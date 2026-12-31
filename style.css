@@ -1,11 +1,16 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
 :root {
-    --preto: #101820;
-    --azul: #1769aa;
-    --azul-escuro: #104b7a;
+    --fundo: #f4f7fc;
     --branco: #ffffff;
-    --fundo: #f3f6f9;
-    --cinza: #64748b;
-    --borda: #e1e8ef;
+    --azul: #2563eb;
+    --azul-claro: #eaf1ff;
+    --marinho: #101c36;
+    --texto: #18243b;
+    --cinza: #718096;
+    --borda: #e5eaf2;
+    --sombra: 0 12px 35px rgba(20, 40, 80, .07);
 }
 
 * {
@@ -16,131 +21,180 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 100px;
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: var(--branco);
-    color: var(--preto);
-    line-height: 1.6;
+    font-family: 'Inter', Arial, sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+    line-height: 1.7;
 }
 
 .container {
-    width: min(1100px, 90%);
-    margin: 0 auto;
+    width: min(1160px, 91%);
+    margin: auto;
 }
 
 /* CABEÇALHO */
 
 .topo {
-    background: var(--branco);
+    background: rgba(255,255,255,.96);
     border-bottom: 1px solid var(--borda);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(15px);
 }
 
 .topo-conteudo {
-    min-height: 85px;
+    min-height: 82px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
+    gap: 25px;
 }
 
 .identidade {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 13px;
 }
 
 .logo {
-    width: 48px;
-    height: 48px;
-    background: var(--azul);
-    color: var(--branco);
+    width: 49px;
+    height: 49px;
     display: grid;
     place-items: center;
-    border-radius: 12px;
-    font-weight: bold;
-    font-size: 18px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #2563eb, #123b91);
+    color: white;
+    font-size: 17px;
+    font-weight: 800;
+    box-shadow: 0 5px 15px #2563eb45;
 }
 
 .identidade h1 {
-    font-size: 21px;
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.3;
 }
 
 .identidade p {
     color: var(--cinza);
-    font-size: 12px;
+    font-size: 10px;
+    max-width: 280px;
 }
 
 nav {
     display: flex;
-    gap: 22px;
+    align-items: center;
+    gap: 23px;
 }
 
 nav a {
     text-decoration: none;
-    color: var(--preto);
-    font-size: 14px;
-    font-weight: bold;
+    color: #526078;
+    font-size: 12px;
+    font-weight: 600;
+    transition: .2s;
 }
 
 nav a:hover {
     color: var(--azul);
 }
 
+nav a[href="admin.html"] {
+    background: var(--azul-claro);
+    color: var(--azul);
+    padding: 10px 15px;
+    border-radius: 9px;
+}
+
 .menu-botao {
     display: none;
-    background: none;
-    border: none;
-    font-size: 27px;
+    background: var(--azul-claro);
+    color: var(--azul);
+    border: 0;
+    padding: 8px 13px;
+    border-radius: 9px;
+    font-size: 24px;
     cursor: pointer;
 }
 
-/* APRESENTAÇÃO */
+/* DESTAQUE */
 
 .boas-vindas {
-    background: linear-gradient(120deg, #101820, #174c75);
-    color: var(--branco);
-    padding: 90px 0;
+    background:
+        radial-gradient(circle at 85% 20%, #3478e855, transparent 28%),
+        linear-gradient(120deg, #101c36, #172f5b 65%, #174a91);
+    color: white;
+    padding: 105px 0 115px;
+    position: relative;
+    overflow: hidden;
+}
+
+.boas-vindas::after {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border: 1px solid #ffffff20;
+    border-radius: 50%;
+    right: 8%;
+    bottom: -180px;
+    box-shadow: 0 0 0 35px #ffffff08,
+                0 0 0 70px #ffffff05;
 }
 
 .etiqueta {
     display: inline-block;
     color: var(--azul);
-    font-size: 11px;
-    font-weight: bold;
+    font-size: 10px;
+    font-weight: 800;
     letter-spacing: 2px;
-    margin-bottom: 12px;
+    margin-bottom: 13px;
 }
 
 .boas-vindas .etiqueta {
-    color: #9ed5ff;
+    color: #9fc5ff;
+    background: #ffffff12;
+    padding: 8px 13px;
+    border: 1px solid #ffffff20;
+    border-radius: 30px;
 }
 
 .boas-vindas h2 {
-    font-size: clamp(34px, 6vw, 54px);
-    line-height: 1.1;
-    margin-bottom: 18px;
+    font-size: clamp(38px, 6vw, 64px);
+    font-weight: 800;
+    letter-spacing: -2.5px;
+    line-height: 1.12;
+    max-width: 750px;
+    margin-bottom: 20px;
 }
 
 .boas-vindas p {
+    color: #d0dcf1;
+    font-size: 15px;
     max-width: 560px;
-    color: #d7e5f1;
-    margin-bottom: 28px;
+    margin-bottom: 32px;
 }
 
 .botao {
     display: inline-block;
-    background: var(--azul);
-    color: var(--branco);
-    padding: 13px 24px;
-    border-radius: 7px;
+    background: #fff;
+    color: #174a91;
+    padding: 14px 24px;
+    border-radius: 10px;
     text-decoration: none;
-    font-weight: bold;
+    font-size: 13px;
+    font-weight: 800;
+    transition: .25s;
 }
 
 .botao:hover {
-    background: var(--azul-escuro);
+    background: #dce9ff;
+    transform: translateY(-3px);
 }
 
 /* ATALHOS */
@@ -148,150 +202,213 @@ nav a:hover {
 .atalhos {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
-    padding-top: 35px;
+    gap: 18px;
+    margin-top: -37px;
+    position: relative;
+    z-index: 2;
     padding-bottom: 35px;
 }
 
 .atalho {
-    padding: 22px;
+    background: white;
+    padding: 25px;
     border: 1px solid var(--borda);
-    border-radius: 10px;
+    border-radius: 15px;
     text-decoration: none;
-    color: var(--preto);
-    transition: 0.2s;
+    color: var(--texto);
+    box-shadow: var(--sombra);
+    transition: .25s;
 }
 
 .atalho:hover {
-    transform: translateY(-4px);
-    border-color: var(--azul);
+    transform: translateY(-6px);
+    border-color: #a9c5ff;
+    box-shadow: 0 17px 35px #173a7020;
 }
 
 .atalho span {
+    display: inline-grid;
+    place-items: center;
+    width: 35px;
+    height: 35px;
+    background: var(--azul-claro);
     color: var(--azul);
-    font-size: 12px;
-    font-weight: bold;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 800;
 }
 
 .atalho h3 {
-    margin: 8px 0 4px;
+    font-size: 16px;
+    margin: 13px 0 3px;
 }
 
 .atalho p {
     color: var(--cinza);
-    font-size: 13px;
+    font-size: 12px;
 }
 
 /* SEÇÕES */
 
 .secao {
-    padding-top: 65px;
-    padding-bottom: 65px;
+    padding-top: 75px;
+    padding-bottom: 75px;
 }
 
 .secao h2 {
-    font-size: 30px;
-    margin-bottom: 12px;
+    font-size: clamp(27px, 4vw, 35px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 10px;
 }
 
-.secao > .container > p,
-.secao > p {
+.secao > p,
+.secao > .container > p {
     color: var(--cinza);
+    font-size: 14px;
 }
 
 .fundo-claro {
-    background: var(--fundo);
+    background: white;
+    border-top: 1px solid var(--borda);
+    border-bottom: 1px solid var(--borda);
 }
+
+/* PESQUISA */
 
 .campo-pesquisa {
     width: 100%;
-    padding: 15px;
-    margin: 20px 0;
+    padding: 17px 20px;
+    margin: 25px 0;
     border: 1px solid var(--borda);
-    border-radius: 8px;
-    font-size: 15px;
+    border-radius: 12px;
+    background: white;
+    font-family: inherit;
+    font-size: 13px;
     outline: none;
+    transition: .2s;
 }
 
 .campo-pesquisa:focus {
     border-color: var(--azul);
+    box-shadow: 0 0 0 4px #2563eb15;
 }
 
 /* AVISOS */
 
 .lista-avisos {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
 }
 
 .aviso {
+    background: white;
     border: 1px solid var(--borda);
-    padding: 24px;
-    border-radius: 10px;
-    background: var(--branco);
+    border-radius: 15px;
+    padding: 26px;
+    box-shadow: 0 5px 20px #172b4d08;
+    transition: .25s;
+    animation: aparecer .35s ease both;
+}
+
+.aviso:hover {
+    transform: translateY(-4px);
+    border-color: #b8ccf5;
+    box-shadow: var(--sombra);
+}
+
+.categoria {
+    display: inline-block;
+    background: var(--azul-claro);
+    color: var(--azul);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 6px 11px;
+    border-radius: 20px;
 }
 
 .aviso h3 {
-    margin: 12px 0;
+    font-size: 18px;
+    font-weight: 800;
+    margin: 15px 0 8px;
 }
 
 .aviso p {
     color: var(--cinza);
-    margin-bottom: 15px;
+    font-size: 13px;
+    margin-bottom: 17px;
+    overflow-wrap: anywhere;
 }
 
 .aviso small {
-    color: var(--cinza);
-}
-
-.categoria {
-    color: var(--azul);
+    color: #8995a8;
     font-size: 11px;
-    font-weight: bold;
-    letter-spacing: 1px;
 }
 
 .sem-avisos {
     color: var(--cinza);
-    padding: 20px;
-    border: 1px dashed var(--borda);
-    border-radius: 8px;
+    padding: 35px;
+    background: white;
+    border: 1px dashed #cbd5e1;
+    border-radius: 13px;
+    text-align: center;
     grid-column: 1 / -1;
 }
 
-/* CAIXAS */
+/* INFORMAÇÕES */
 
 .caixa-informacao {
-    margin-top: 20px;
-    background: var(--branco);
+    margin-top: 25px;
+    background: var(--fundo);
     border: 1px solid var(--borda);
-    border-radius: 10px;
-    padding: 25px;
+    border-radius: 15px;
+    padding: 30px;
     color: var(--cinza);
+    font-size: 13px;
 }
 
 /* RODAPÉ */
 
 .rodape {
-    background: var(--preto);
-    color: var(--branco);
-    padding: 35px 0;
+    background: #101c36;
+    color: white;
+    padding: 45px 0;
     text-align: center;
 }
 
-.rodape p {
-    color: #b8c4ce;
-    font-size: 13px;
-    margin-top: 5px;
+.rodape h3 {
+    font-size: 19px;
+    margin-bottom: 7px;
 }
 
-/* CELULARES */
+.rodape p {
+    color: #aab8d0;
+    font-size: 11px;
+    margin-top: 7px;
+}
 
-@media (max-width: 760px) {
+/* ANIMAÇÕES */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* TABLET E CELULAR */
+
+@media (max-width: 900px) {
     .topo-conteudo {
         flex-wrap: wrap;
-        padding: 15px 0;
+        padding: 13px 0;
     }
 
     .menu-botao {
@@ -301,6 +418,7 @@ nav a:hover {
     nav {
         display: none;
         flex-direction: column;
+        align-items: flex-start;
         width: 100%;
         gap: 15px;
         padding: 15px 0;
@@ -313,26 +431,46 @@ nav a:hover {
     .atalhos {
         grid-template-columns: repeat(2, 1fr);
     }
+}
+
+@media (max-width: 600px) {
+    .boas-vindas {
+        padding: 75px 0 90px;
+    }
+
+    .boas-vindas h2 {
+        letter-spacing: -1.5px;
+    }
+
+    .atalhos {
+        gap: 11px;
+    }
+
+    .atalho {
+        padding: 18px;
+    }
 
     .lista-avisos {
         grid-template-columns: 1fr;
     }
 
-    .boas-vindas {
-        padding: 65px 0;
-    }
-}
-
-@media (max-width: 400px) {
-    .atalhos {
-        grid-template-columns: 1fr;
+    .secao {
+        padding-top: 55px;
+        padding-bottom: 55px;
     }
 
     .identidade h1 {
-        font-size: 18px;
+        font-size: 16px;
     }
 
     .identidade p {
         max-width: 210px;
+        font-size: 9px;
+    }
+}
+
+@media (max-width: 380px) {
+    .atalhos {
+        grid-template-columns: 1fr;
     }
 }
